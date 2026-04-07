@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>薇閣高中 114 學年度第二學期行事曆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#fbfbfa;--surface:#f5f5f4;--surface-hover:#efefee;
+  --text:#1a1a1a;--text2:#555;--text3:#999;--text4:#ccc;
+  --border:#ebebea;--border2:#ddd;
+  --accent:#0077cc;--accent-light:#e8f4fd;
+  --green:#2b9a66;--green-bg:#e6f4ed;--green-text:#1a5c3a;
+  --orange:#d97706;--orange-bg:#fef3e2;--orange-text:#7c4a03;
+  --red:#dc3545;--red-bg:#fde8ea;--red-text:#6b1520;
+  --blue:#2563eb;--blue-bg:#e8f0fe;--blue-text:#1a3a6b;
+  --purple:#7c3aed;--purple-bg:#f0eafe;--purple-text:#3b1a7c;
+  --radius:8px;
+  --font:'Noto Sans TC','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --shadow:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 20px rgba(0,0,0,.08);
+  --transition:all .2s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased;min-height:100vh}
+.page{display:flex;min-height:100vh}
+.sidebar{width:260px;position:fixed;top:0;left:0;bottom:0;background:var(--bg2);border-right:1px solid var(--border);padding:1.5rem 0;overflow-y:auto;z-index:50;transition:transform .3s}
+.main{margin-left:260px;flex:1;min-width:0}
+.sidebar-header{padding:0 1.2rem 1.2rem;border-bottom:1px solid var(--border)}
+.sidebar-logo{font-size:.85rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.sidebar-logo .dot{width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.sidebar-subtitle{font-size:.72rem;color:var(--text3);margin-top:.25rem}
+.sidebar-section{padding:1rem 0}
+.sidebar-section-title{font-size:.68rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;padding:0 1.2rem .5rem}
+.sidebar-link{display:flex;align-items:center;gap:.6rem;padding:.4rem 1.2rem;font-size:.82rem;color:var(--text2);cursor:pointer;transition:var(--transition);text-decoration:none;border:none;background:none;width:100%;text-align:left;font-family:var(--font)}
+.sidebar-link:hover{background:var(--surface);color:var(--text)}
+.sidebar-link .icon{width:18px;text-align:center;font-size:.9rem;flex-shrink:0}
+.sidebar-link .badge{margin-left:auto;font-size:.68rem;background:var(--surface);padding:.1rem .45rem;border-radius:10px;color:var(--text3);font-weight:500}
+.sidebar-dept{display:flex;align-items:center;gap:.5rem;padding:.35rem 1.2rem;cursor:pointer;font-size:.8rem;color:var(--text2);transition:var(--transition)}
+.sidebar-dept:hover{background:var(--surface)}
+.dept-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.55rem 2rem;display:flex;align-items:center;gap:1rem}
+.hamburger{display:none;background:none;border:none;font-size:1.2rem;cursor:pointer;padding:.3rem;color:var(--text2)}
+.search-box{flex:1;max-width:360px;position:relative}
+.search-box input{width:100%;padding:.5rem .7rem .5rem 2.2rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.85rem;font-family:var(--font);background:var(--bg);color:var(--text);outline:none;transition:var(--transition)}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,119,204,.1)}
+.search-box input::placeholder{color:var(--text4)}
+.search-box .search-icon{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:var(--text4);pointer-events:none}
+.topbar-actions{display:flex;gap:.4rem;margin-left:auto}
+.btn-icon{background:none;border:1px solid var(--border);border-radius:var(--radius);padding:.4rem .65rem;cursor:pointer;font-size:.82rem;color:var(--text2);transition:var(--transition);font-family:var(--font);display:flex;align-items:center;gap:.35rem}
+.btn-icon:hover{background:var(--surface);border-color:var(--border2)}
+.hero{padding:3rem 2.5rem 2rem;background:linear-gradient(135deg,#f8f9ff 0%,#fff 50%,#f5faf7 100%);border-bottom:1px solid var(--border)}
+.hero-cover{height:180px;border-radius:12px;margin-bottom:1.5rem;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.hero-cover::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-cover-text{color:#fff;font-size:2.5rem;font-weight:900;letter-spacing:-.03em;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.2)}
+.hero h1{font-size:1.8rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.8rem}
+.meta-item{display:flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--text2)}
+.meta-item .mi{font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;padding:1.5rem 2.5rem;border-bottom:1px solid var(--border);background:var(--bg2)}
+.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem}
+.stat-num{font-size:1.4rem;font-weight:700;color:var(--text)}
+.stat-label{font-size:.72rem;color:var(--text3);margin-top:.1rem}
+.content-area{padding:0 2.5rem 4rem}
+.month-header{position:sticky;top:48px;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:1.2rem 0 .6rem;display:flex;align-items:baseline;gap:.8rem;border-bottom:2px solid var(--text);margin-top:2rem}
+.month-header:first-child{margin-top:1.5rem}
+.month-name{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.wk{border:1px solid var(--border);border-radius:10px;margin:.7rem 0;overflow:hidden;transition:var(--transition);background:var(--bg)}
+.wk:hover{box-shadow:var(--shadow)}
+.wk.open{box-shadow:var(--shadow-lg);border-color:var(--border2)}
+.wk-head{display:flex;align-items:center;gap:.65rem;padding:.75rem 1rem;cursor:pointer;user-select:none;transition:background .15s}
+.wk-head:hover{background:var(--surface)}
+.wk-arrow{width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--text3);transition:transform .2s;font-size:.65rem;flex-shrink:0}
+.wk.open .wk-arrow{transform:rotate(90deg)}
+.wk-tag{font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:5px;background:var(--surface);color:var(--text2);white-space:nowrap}
+.wk-tag.summer{background:var(--orange-bg);color:var(--orange-text)}
+.wk-title{flex:1;font-size:.9rem;font-weight:500}
+.wk-dots{display:flex;gap:3px;align-items:center}
+.wk-dots span{width:7px;height:7px;border-radius:50%;opacity:.7}
+.wk-cnt{font-size:.7rem;color:var(--text3);white-space:nowrap}
+.wk-body{display:none;padding:0 1rem 1rem 2.6rem;animation:fadeIn .2s}
+.wk.open .wk-body{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.dept-block{margin-bottom:.75rem}
+.dept-block:last-child{margin-bottom:0}
+.dept-name{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .55rem;border-radius:4px;font-size:.72rem;font-weight:600;margin-bottom:.3rem}
+.dept-name.academic{background:var(--green-bg);color:var(--green-text)}
+.dept-name.intl{background:var(--orange-bg);color:var(--orange-text)}
+.dept-name.student{background:var(--red-bg);color:var(--red-text)}
+.dept-name.general{background:var(--blue-bg);color:var(--blue-text)}
+.dept-name.counsel{background:var(--purple-bg);color:var(--purple-text)}
+.evt-row{font-size:.84rem;color:var(--text);padding:.2rem 0;display:flex;align-items:flex-start;gap:.5rem;line-height:1.6}
+.evt-bullet{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:.55rem}
+.evt-bullet.academic{background:var(--green)}.evt-bullet.intl{background:var(--orange)}.evt-bullet.student{background:var(--red)}.evt-bullet.general{background:var(--blue)}.evt-bullet.counsel{background:var(--purple)}
+.evt-text{flex:1}
+mark{background:#fff3bf;border-radius:2px;padding:0 2px}
+.page-footer{text-align:center;padding:2.5rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text3);background:var(--bg2)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:45}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.overlay.open{display:block}.main{margin-left:0}.hamburger{display:block}.hero{padding:2rem 1.2rem 1.5rem}.hero-cover{height:120px}.hero-cover-text{font-size:1.5rem}.hero h1{font-size:1.3rem}.stats{padding:1rem;gap:.5rem}.content-area{padding:0 1rem 3rem}.topbar{padding:.5rem 1rem}.month-header{padding:1rem 0 .4rem}}
+@media print{.sidebar,.topbar,.search-box,.topbar-actions,.hamburger,.overlay{display:none!important}.main{margin-left:0}.wk-body{display:block!important}.wk{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.hero-cover{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo"><span class="dot"></span>薇閣行事曆</div>
+    <div class="sidebar-subtitle">114 學年度第二學期 · 學生版</div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">月份導航</div>
+    <div id="monthNav"></div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">處室篩選</div>
+    <div class="sidebar-dept" data-filter="all"><span class="dept-dot" style="background:var(--text3)"></span>全部處室</div>
+    <div class="sidebar-dept" data-filter="academic"><span class="dept-dot" style="background:var(--green)"></span>教務處</div>
+    <div class="sidebar-dept" data-filter="intl"><span class="dept-dot" style="background:var(--orange)"></span>國際處</div>
+    <div class="sidebar-dept" data-filter="student"><span class="dept-dot" style="background:var(--red)"></span>學務處</div>
+    <div class="sidebar-dept" data-filter="general"><span class="dept-dot" style="background:var(--blue)"></span>總務處</div>
+    <div class="sidebar-dept" data-filter="counsel"><span class="dept-dot" style="background:var(--purple)"></span>輔導處</div>
+  </div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<div class="main">
+  <div class="topbar">
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <div class="search-box">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="search" type="text" placeholder="搜尋活動或關鍵字...">
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-icon" id="btnExpand" title="全部展開"><span style="font-size:.9rem">&#9776;</span>展開</button>
+      <button class="btn-icon" id="btnPrint" title="列印"><span style="font-size:.9rem">&#128424;</span>列印</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="hero-cover"><span class="hero-cover-text">薇閣高中 114 行事曆</span></div>
+    <h1>臺北市私立薇閣高級中學<br>一一四學年度第二學期及暑期重點行事曆</h1>
+    <div class="hero-meta">
+      <span class="meta-item"><span class="mi">&#128197;</span>2025 年 2 月 — 2026 年 8 月</span>
+      <span class="meta-item"><span class="mi">&#127979;</span>學生版</span>
+      <span class="meta-item"><span class="mi">&#128203;</span>含暑期行事曆</span>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="content-area" id="contentArea"></div>
+  <div class="page-footer">臺北市私立薇閣高級中學 · 114 學年度第二學期及暑期重點行事曆（學生版）<br>此互動網頁由 AI 自照片轉錄製作，部分文字可能因原始影像品質而未完全準確，請以學校公告為準。</div>
+</div>
+</div>
+<script>
+var DEPTS={academic:"教務處",intl:"國際處",student:"學務處",general:"總務處",counsel:"輔導處"};
+var DEPT_COLORS={academic:"green",intl:"orange",student:"red",general:"blue",counsel:"purple"};
+var DATA=[
+{month:"二月",id:"feb",weeks:[
+{n:1,dates:"2/14（五）開學日",items:[{d:"academic",evts:["2/2~3/16 全國英文作文比賽、中學生網站讀後心得比賽","2/20 開學"]},{d:"student",evts:["入學報到","返校日開學活動"]},{d:"counsel",evts:["新課綱 114-1 選課選社團開始截止"]}]},
+{n:2,dates:"2/15 — 2/21",items:[{d:"academic",evts:["2/23 開學","2/23-24 三對三籃球賽","2/24 語言及資訊類學科競試報名","3/2 九年級會考模擬志願選填","2/25 Coursera 平臺修課截止"]},{d:"intl",evts:["體驗營報名","2/23-3/2 日本黃金一週遊學"]},{d:"student",evts:["2/22（六）開學日","2/17 春聯春飾佈置"]},{d:"counsel",evts:["2 年級選組輔導"]}]}
+]},
+{month:"三月",id:"mar",weeks:[
+{n:3,dates:"2/22 — 2/28",items:[{d:"academic",evts:["靜態特色招生說明","4/24 高三分科測驗一次模","5/25 九年級三模","6/26 轉換第三學期測試成績"]},{d:"intl",evts:["雙語教育推廣活動","暑期交流計畫報名"]},{d:"student",evts:["2/23-3/2 交響校園運動","3/26 高三體能體操驗收"]}]},
+{n:4,dates:"3/1 — 3/7",items:[{d:"academic",evts:["2/1~6 國際 AP 考前準備","3/4 九年級學科成績單一次模","5/5-7 國中教育會考考場報名","6/6 美民奧林匹克競賽報名"]},{d:"intl",evts:["國際入學測驗及面試放榜","投資營（三）","校際辯論比賽 TAS Debate","高三高九跨部網課","高中志願服務選課公告","社團科學團更新報名"]},{d:"student",evts:["高中部運動會活動準備","社團活動報名提醒"]},{d:"general",evts:["本學期定點定人服務計畫","交全創意設計講座上課"]}]},
+{n:5,dates:"3/8 — 3/14",items:[{d:"academic",evts:["9-13 升學甄選特色報名甄選測試","10 九年級 A 班教","11 九年級 B 班聯考","11-12 大學繁星報名","13 高七八英文聽力檢定"]},{d:"intl",evts:["9-13 國際招選能力考","3/9~4/13 全民英語","Yale MUN","TOEFL/SAT 考試報名"]},{d:"student",evts:["園藝社團種植活動方案","日照關懷通報機制","12 複合式防災活動演習"]},{d:"counsel",evts:["14-15 高中升學大學簡介","九年級高中部銜接補習課程"]}]},
+{n:6,dates:"3/15 — 3/21",items:[{d:"academic",evts:["16-17 八年級愛田教","18 公告大學繁星結果通報","19 九年級升學選填表","19-20 七年級孝仁田教","19-25 科技大學申請人數統計","國中第二週考通知","高國中一次段考考程及範圍公布"]},{d:"intl",evts:["15（日）全民英語能力鑑定","16-20 全國語能力模擬測驗"]},{d:"student",evts:["16 高中社團訓練聽闖關體驗","20 高中社團選社大聯盟","碳足跡偵測校區導覽","防疫加溫宣導"]},{d:"general",evts:["節能教育推動"]},{d:"counsel",evts:["18 班級家長委員會議公告","7 年級選課定表公告上線","高中生選課志願輔導"]}]},
+{n:7,dates:"3/22 — 3/28",items:[{d:"academic",evts:["24-25 大學個人申請通知","本週起復課課程暫停","27 國際閱讀力測驗"]},{d:"intl",evts:["23-27 國際課力結合課程","27 國際閱讀能力檢定 16:15~17:05"]},{d:"student",evts:["23 高中大教室課程","防疫教師獎勵座談","公告投考日繁星相關照顧"]},{d:"counsel",evts:["新生選課公告大學申請","安全衛生教育宣導","4 月份家長教師聯席"]}]}
+]},
+{month:"四月",id:"apr",weeks:[
+{n:8,dates:"3/29 — 4/4（清明連假）",items:[{d:"academic",evts:["3/29~4/9 高中段試入學測驗","30-31 第一次段考","大學個人進入學第一次","4/2~4/6 兒童節清明節連假"]},{d:"intl",evts:["國際科學課程合作"]},{d:"student",evts:["國際輔導","兒童清明連假安全提醒"]}]},
+{n:9,dates:"4/5 — 4/11",items:[{d:"academic",evts:["八年級暑假研習田教","8 九年級 A 田教","9 高三分科第二次聯考","10 六年級成績紀錄","教育會考準備推動"]},{d:"intl",evts:["7 全球信息二次檢考","三月份初級結訓"]},{d:"student",evts:["全國假期上學通報登記"]},{d:"counsel",evts:["4/7~5/31 申請入學指定項目","一次模成績報告"]}]},
+{n:10,dates:"4/12 — 4/18",items:[{d:"academic",evts:["13-14 八年級暑假選田教","16-17 七年級優選田教","17 聖文科科技入門課程","國語文競賽"]},{d:"intl",evts:["13-17 國際閱讀報告課程","學期報告合格發表公告","17 區域語言比賽","18（六）全民英語模擬考"]},{d:"student",evts:["13 高中社團運動期間練習","報名及預甄試截止","17 高中社團評鑑","環境教育寵物植物福利週","交通安全宣導"]},{d:"general",evts:["入學簡介"]},{d:"counsel",evts:["13-14 高三北部學區選課確認","114 學校第 2 學期閱讀專案及多元選修確認"]}]},
+{n:11,dates:"4/19 — 4/25",items:[{d:"academic",evts:["20 臺北市科展參觀作品","20-21 和平街開聯運營課程","21 高北市科展參觀營區","高階輔導轉報名","21-22 九年級升學選田教"]},{d:"intl",evts:["19（日）全民英語高級測驗","20-24 閱讀報告"]},{d:"student",evts:["校慶選拔準備","頒獎高國中期高雙贊量測分析"]},{d:"counsel",evts:["24-29 科技校園網站公告報名確認"]}]}
+]},
+{month:"五月",id:"may",weeks:[
+{n:12,dates:"4/26 — 5/2",items:[{d:"academic",evts:["國中第二週段考","28 高三分科第三次模考","高三第六學期進修","次段考考程及範圍公布","APCS 數位應用"]},{d:"intl",evts:["27-30 國際閱讀能力考試","高中社團運動選拔"]},{d:"student",evts:["27 高中社團連動","社團成果分享活動"]},{d:"counsel",evts:["4/30~5/6 大學申請入學審查"]}]},
+{n:13,dates:"5/3 — 5/9",items:[{d:"academic",evts:["2（六）SAT 考試","6 高三分科第三次模擬考","轉任遷置輔導通知"]},{d:"intl",evts:["9（六）全民英語能力","甄選課程考試計畫"]},{d:"student",evts:["校外上線參觀高中社"]},{d:"counsel",evts:["5 月份家長聯繫志工輔導計劃","公告投考日預案表相關時程"]}]},
+{n:14,dates:"5/10 — 5/16（國中教育會考）",items:[{d:"academic",evts:["12-13 高級第二及國九第二次分科模考","14-16 二學期成績辦教","15 九年級 16:00 集考","16（六）17（日）國中教育會考","高三城考"]},{d:"intl",evts:["11-15 AP 考試"]},{d:"student",evts:["15 高中社區及畢業活動","全國體健體委推薦","防疫教師健康運動落實"]},{d:"counsel",evts:["11-12 高三選填通報一階段提交","5/4~5/8 學期課程檢討","科技校院進修指定選項目計劃"]}]},
+{n:15,dates:"5/17 — 5/23",items:[{d:"academic",evts:["18-22 五年級優先免試入學報名","19 九年級 8 日教","21-23 二次模擬考體系報告","發放校考成績總報表"]},{d:"intl",evts:["5/18~6/15 全國各校國際報名"]},{d:"student",evts:["18 高中社團運動聯合","20 七年級校外教學生活教育","八年級選課確認及公告清查"]},{d:"counsel",evts:["八年級選課確認志願選課報告","講座活動選課報告通知"]}]},
+{n:16,dates:"5/24 — 5/30",items:[{d:"academic",evts:["28-29 八/C 聯考體田教","中考備戰課程第一階選拔","27 高等閱讀能力檢定","計劃升學備選報名"]},{d:"intl",evts:["24（日）全民英語測驗","29 高等閱讀能力檢定","教育見學旅行準備安排"]},{d:"student",evts:["社團活動成果發表","期末安全宣導"]},{d:"counsel",evts:["5/25~6/5 高三各部聯合交流","科技校院網站公告成績（5/27）","錄取名單公告（5/29 前）"]}]}
+]},
+{month:"六月",id:"jun",weeks:[
+{n:17,dates:"5/31 — 6/6",items:[{d:"academic",evts:["1-2 一年級暑期田教","3-16 大學分科測驗報名","5 國中教育會考成績公布","公布九年級直升班三次模考考程及範圍","7/27 SAT 全球版"]},{d:"intl",evts:["七八年級英語實力測驗成績","15 全國英語測驗報名截止"]},{d:"student",evts:["全校師生園遊會活動","五月份班級輔導員大聯盟"]},{d:"counsel",evts:["更換選社","高三統計通知第二次"]}]},
+{n:18,dates:"6/7 — 6/13",items:[{d:"academic",evts:["8-9 八年級國中田教","分發結果公告","11 大學申請入學統一（審）","第七八年級一週考試","公告高三第二次段考考程及範圍"]},{d:"intl",evts:["國際閱讀能力測驗（下）"]},{d:"student",evts:["期末教師教學成果活動","各班推薦優良學生獎勵表揚"]},{d:"general",evts:["飲用水安全檢測"]},{d:"counsel",evts:["高三生學成績 60 級分以上公告","10-13 高三選填性別個輔課程確認"]}]},
+{n:19,dates:"6/14 — 6/20",items:[{d:"academic",evts:["15-16 七年級聯考田教","16-18 特色招生考試分科","18-23 國際復選報名及試入學"]},{d:"intl",evts:["15-18 國際閱讀能力口試檢定及第三次報告課程","6/15~7/20 全民英語測驗報名"]},{d:"student",evts:["15 高中社團聯合運動","公告投考日預案表調整"]},{d:"general",evts:["19 國際平和學園活動"]}]},
+{n:20,dates:"6/21 — 6/27",items:[{d:"academic",evts:["校內升學課程研修三次輔導","本週起復課課程暫停結束"]},{d:"intl",evts:["21（日）選課聯合課程","22-26 國際閱讀能力口試確認","26 國際閱讀報告"]},{d:"student",evts:["25 暑期教室淨化","26-30 高二閱讀教學暨講座"]},{d:"counsel",evts:["輔導志工記錄","期末輔導報告"]}]},
+{n:21,dates:"6/28 — 7/4",items:[{d:"academic",evts:["29-30 高中免試入學報名三階段","畢業論文報名提交"]},{d:"intl",evts:["閱讀課程選課（國際）","2-8 日本暑期遊學課程","7/3~9/4 全民英語中高級選拔"]},{d:"student",evts:["30 高期一年級畢業論文","31 高部教學場地報名"]},{d:"counsel",evts:["輔導課輔助","飲用水水質檢測"]}]}
+]},
+{month:"七月（暑期）",id:"jul",summer:true,weeks:[
+{n:22,dates:"7/5 — 7/11（暑假開始）",items:[{d:"academic",evts:["7 公告入學測驗榜","8 高中全國入學大學甄選","9 全考試入學統一考試","10 暑期教育課程活動","11-12 分科測驗"]},{d:"counsel",evts:["7-12 分科甄選認證錄取排名及生涯輔導"]}]},
+{n:23,dates:"7/12 — 7/18",items:[{d:"academic",evts:["15 國際課程甄選認證計劃","AP 成績公告","7/20~8/21 高三暑期課程","25（六）全民英語測驗"]},{d:"intl",evts:["22 暑期課程開設","25（六）全民英語測驗"]},{d:"student",evts:["20 高三國九暑選拔營區"]}]},
+{n:"24-25",dates:"7/19 — 8/1",items:[{d:"academic",evts:["7/27~8/21 高級暑假課程一階段","29 大學分科考試成績公告"]},{d:"intl",evts:["7/29~8/4 高三交流考查選拔"]},{d:"counsel",evts:["29 分科甄選成績錄取公告","31 第三大學分發入學志願填報 13:00~16:00","8/1~8/4 高三大學分發入學"]}]}
+]},
+{month:"八月（暑期）",id:"aug",summer:true,weeks:[
+{n:26,dates:"8/2 — 8/8",items:[{d:"academic",evts:["高三排序結輔助課程結業","暑期課程報名通知"]},{d:"intl",evts:["超新星計課預出通知","首席 3v3 籃球賽"]},{d:"counsel",evts:["甄選確認暑假選課確認","暑假期間學生輔導"]}]},
+{n:27,dates:"8/9 — 8/15",items:[{d:"academic",evts:["暑期課程教學 SAT 模考","檢定日 SAT 考前準備"]},{d:"intl",evts:["15（六）暑期學生會 3v3 籃球賽"]},{d:"counsel",evts:["15-16 北園生科技選課確認","高七智力測驗推動加課"]}]},
+{n:28,dates:"8/16 — 8/22",items:[{d:"academic",evts:["21 暑期課程結業通知","8/21~9/24 全民英語中級報名"]},{d:"student",evts:["29 返校清潔消毒"]}]},
+{n:"收假",dates:"8/23 — 8/31（收假準備）",items:[{d:"student",evts:["31 高二 114 學年度暑假活動結束","暑假多元表現上傳通知結業"]},{d:"counsel",evts:["完成各優異資優推薦申請","輔導志工服務報告"]}]}
+]}
+];
+var allExpanded=false,activeDept="all";
+function countEvents(){var t=0,b={academic:0,intl:0,student:0,general:0,counsel:0},w=0;DATA.forEach(function(g){w+=g.weeks.length;g.weeks.forEach(function(wk){wk.items.forEach(function(i){t+=i.evts.length;b[i.d]=(b[i.d]||0)+i.evts.length})})});return{total:t,byDept:b,weekCount:w}}
+function renderStats(){var s=countEvents();document.getElementById("stats").innerHTML='<div class="stat-card"><div class="stat-num">'+s.total+'</div><div class="stat-label">項活動</div></div><div class="stat-card"><div class="stat-num">'+s.weekCount+'</div><div class="stat-label">週</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.academic+'</div><div class="stat-label">教務處</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.intl+'</div><div class="stat-label">國際處</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.student+'</div><div class="stat-label">學務處</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.counsel+'</div><div class="stat-label">輔導處</div></div>'}
+function renderMonthNav(){var h="";DATA.forEach(function(g){var wc=g.weeks.length;h+='<a class="sidebar-link" href="#month-'+g.id+'" data-navlink><span class="icon">'+(g.summer?"&#9728;":"&#128197;")+"</span>"+g.month+'<span class="badge">'+wc+"週</span></a>"});document.getElementById("monthNav").innerHTML=h}
+function renderContent(){var area=document.getElementById("contentArea");var html="";DATA.forEach(function(group){var isSummer=group.summer;html+='<div class="month-header" id="month-'+group.id+'"><span class="month-name">'+group.month+"</span></div>";group.weeks.forEach(function(w){var depts=w.items.map(function(i){return i.d});var dots=depts.map(function(d){return'<span style="background:var(--'+DEPT_COLORS[d]+')"></span>'}).join("");var evtCount=w.items.reduce(function(s,i){return s+i.evts.length},0);var label=typeof w.n==="number"?"第 "+w.n+" 週":w.n;html+='<div class="wk" data-wk><div class="wk-head"><span class="wk-arrow">&#9654;</span><span class="wk-tag'+(isSummer?" summer":"")+'">'+label+'</span><span class="wk-title">'+w.dates+'</span><span class="wk-dots">'+dots+'</span><span class="wk-cnt">'+evtCount+" 項</span></div>"+'<div class="wk-body">';w.items.forEach(function(item){html+='<div class="dept-block" data-dept="'+item.d+'"><div class="dept-name '+item.d+'">'+DEPTS[item.d]+"</div>";item.evts.forEach(function(e){html+='<div class="evt-row"><span class="evt-bullet '+item.d+'"></span><span class="evt-text">'+e+"</span></div>"});html+="</div>"});html+="</div></div>"})});area.innerHTML=html}
+document.addEventListener("click",function(e){var head=e.target.closest(".wk-head");if(head){var card=head.closest(".wk");if(card)card.classList.toggle("open");return}var deptBtn=e.target.closest("[data-filter]");if(deptBtn){var d=deptBtn.getAttribute("data-filter");activeDept=d;var blocks=document.querySelectorAll(".dept-block");for(var i=0;i<blocks.length;i++){blocks[i].style.display=(d==="all"||blocks[i].getAttribute("data-dept")===d)?"":"none"}var cards=document.querySelectorAll("[data-wk]");for(var i=0;i<cards.length;i++){var children=cards[i].querySelectorAll(".dept-block");var anyVisible=false;for(var j=0;j<children.length;j++){if(children[j].style.display!=="none"){anyVisible=true;break}}cards[i].style.display=anyVisible?"":"none"}return}if(e.target.closest("#btnExpand")){allExpanded=!allExpanded;var cards=document.querySelectorAll("[data-wk]");for(var i=0;i<cards.length;i++){if(allExpanded)cards[i].classList.add("open");else cards[i].classList.remove("open")}var btn=document.getElementById("btnExpand");btn.innerHTML=allExpanded?'<span style="font-size:.9rem">&#9866;</span>收合':'<span style="font-size:.9rem">&#9776;</span>展開';return}if(e.target.closest("#btnPrint")){window.print();return}if(e.target.closest("#hamburger")){document.getElementById("sidebar").classList.toggle("open");document.getElementById("overlay").classList.toggle("open");return}if(e.target.id==="overlay"){document.getElementById("sidebar").classList.remove("open");document.getElementById("overlay").classList.remove("open");return}var navLink=e.target.closest("[data-navlink]");if(navLink&&window.innerWidth<=768){document.getElementById("sidebar").classList.remove("open");document.getElementById("overlay").classList.remove("open")}},false);
+document.addEventListener("input",function(e){if(e.target.id!=="search")return;var q=e.target.value.trim().toLowerCase();var cards=document.querySelectorAll("[data-wk]");for(var i=0;i<cards.length;i++){var card=cards[i];if(!q){card.style.display="";card.classList.remove("open");if(activeDept!=="all"){var blocks=card.querySelectorAll(".dept-block");for(var j=0;j<blocks.length;j++){blocks[j].style.display=(blocks[j].getAttribute("data-dept")===activeDept)?"":"none"}var anyVis=false;for(var j=0;j<blocks.length;j++){if(blocks[j].style.display!=="none"){anyVis=true;break}}card.style.display=anyVis?"":"none"}var marks=card.querySelectorAll("mark");for(var j=0;j<marks.length;j++){var p=marks[j].parentNode;p.replaceChild(document.createTextNode(marks[j].textContent),marks[j]);p.normalize()}continue}var text=card.textContent.toLowerCase();if(text.indexOf(q)!==-1){card.style.display="";card.classList.add("open");var blocks=card.querySelectorAll(".dept-block");for(var j=0;j<blocks.length;j++)blocks[j].style.display="";var evts=card.querySelectorAll(".evt-text");for(var j=0;j<evts.length;j++){var orig=evts[j].textContent;if(orig.toLowerCase().indexOf(q)!==-1){var escaped=q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");var regex=new RegExp("("+escaped+")","gi");evts[j].innerHTML=orig.replace(regex,"<mark>$1</mark>")}else{evts[j].innerHTML=orig}}}else{card.style.display="none"}}},false);
+renderStats();renderMonthNav();renderContent();
+var firstWeek=document.querySelector("[data-wk]");if(firstWeek)firstWeek.classList.add("open");
+</script>
+</body>
+</html>
