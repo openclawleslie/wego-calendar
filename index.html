@@ -65,7 +65,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 .stat-num{font-size:1.4rem;font-weight:700;color:var(--text)}
 .stat-label{font-size:.72rem;color:var(--text3);margin-top:.1rem}
 .content-area{padding:0 2.5rem 4rem}
-.month-header{position:sticky;top:48px;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:1.2rem 0 .6rem;display:flex;align-items:baseline;gap:.8rem;border-bottom:2px solid var(--text);margin-top:2rem}
+.month-header{position:sticky;top:88px;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:1.2rem 0 .6rem;display:flex;align-items:baseline;gap:.8rem;border-bottom:2px solid var(--text);margin-top:2rem}
 .month-header:first-child{margin-top:1.5rem}
 .month-name{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
 .wk{border:1px solid var(--border);border-radius:10px;margin:.7rem 0;overflow:hidden;transition:var(--transition);background:var(--bg)}
@@ -98,8 +98,53 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 .evt-text{flex:1}
 mark{background:#fff3bf;border-radius:2px;padding:0 2px}
 .page-footer{text-align:center;padding:2.5rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text3);background:var(--bg2)}
+.page-footer a{color:var(--text2);text-decoration:none}
+.page-footer a:hover{color:var(--text)}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:45}
-@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.overlay.open{display:block}.main{margin-left:0}.hamburger{display:block}.hero{padding:2rem 1.2rem 1.5rem}.hero-cover{height:120px}.hero-cover-text{font-size:1.5rem}.hero h1{font-size:1.3rem}.stats{padding:1rem;gap:.5rem}.content-area{padding:0 1rem 3rem}.topbar{padding:.5rem 1rem}.month-header{padding:1rem 0 .4rem}}
+.wk.current-week{border-left:3px solid var(--accent);background:var(--accent-light)}
+.wk.current-week .wk-head{font-weight:600}
+.wk.current-week .wk-tag{background:var(--accent);color:#fff}
+.evt-highlight{font-weight:600}
+.evt-highlight .evt-icon{font-size:.7rem;margin-right:.25rem}
+.evt-exam .evt-text{color:var(--red-text);font-weight:600}
+.evt-deadline .evt-text{color:var(--orange-text);font-weight:600}
+.upcoming-section{padding:.8rem 1.2rem;border-top:1px solid var(--border)}
+.upcoming-title{font-size:.68rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.upcoming-item{display:flex;align-items:flex-start;gap:.4rem;padding:.3rem 0;font-size:.78rem;color:var(--text2);border-bottom:1px solid var(--border);line-height:1.4}
+.upcoming-item:last-child{border-bottom:none}
+.upcoming-date{font-size:.68rem;color:var(--accent);font-weight:600;white-space:nowrap;min-width:3.5rem}
+.upcoming-text{flex:1}
+.today-badge{display:inline-block;font-size:.6rem;background:var(--accent);color:#fff;padding:.1rem .4rem;border-radius:8px;font-weight:600;margin-left:.4rem;vertical-align:middle}
+.sidebar-link.active{background:var(--accent-light);color:var(--accent);font-weight:600}
+.grade-btn{transition:var(--transition);border-radius:4px;margin:1px 0}
+.grade-btn.active{background:var(--accent-light);font-weight:600}
+.grade-btn .dept-dot{transition:transform .15s}
+.grade-btn.active .dept-dot{transform:scale(1.3)}
+.brand-strip{background:#162B4D;padding:.5rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.brand-strip-link{display:flex;align-items:center;gap:.5rem;text-decoration:none}
+.brand-strip-logo{height:32px}
+.brand-slogan{font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.06em;font-weight:400}
+.grade-bar{position:sticky;top:48px;z-index:39;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.5rem 2rem;display:flex;align-items:center;gap:.4rem;overflow-x:auto}
+.grade-bar-label{font-size:.72rem;font-weight:600;color:var(--text3);white-space:nowrap;margin-right:.3rem}
+.grade-chip{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:.3rem .75rem;font-size:.78rem;font-family:var(--font);color:var(--text2);cursor:pointer;transition:var(--transition);white-space:nowrap;font-weight:500}
+.grade-chip:hover{border-color:var(--accent);color:var(--accent)}
+.grade-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.footer-stats{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:.5rem;font-size:.72rem;color:var(--text3)}
+.footer-stats span{white-space:nowrap}
+.evt-row.grade-hidden{display:none!important}
+.evt-row.grade-dimmed{opacity:.35}
+.archive-wrapper{margin:1.5rem 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.archive-toggle{display:flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;cursor:pointer;user-select:none;transition:background .15s}
+.archive-toggle:hover{background:var(--surface-hover)}
+.archive-arrow{font-size:.65rem;color:var(--text3);transition:transform .2s;width:16px;text-align:center}
+.archive-wrapper.open .archive-arrow{transform:rotate(90deg)}
+.archive-label{font-size:.9rem;font-weight:600;color:var(--text2)}
+.archive-count{margin-left:auto;font-size:.72rem;color:var(--text3);background:var(--surface);padding:.2rem .6rem;border-radius:10px}
+.archive-content{display:none;border-top:1px solid var(--border);padding:0 .5rem .5rem;background:var(--bg);opacity:.7}
+.archive-wrapper.open .archive-content{display:block}
+.archive-content .month-header{position:static}
+.archive-content .wk{opacity:.85}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.overlay.open{display:block}.main{margin-left:0}.hamburger{display:block}.hero{padding:2rem 1.2rem 1.5rem}.hero-cover{height:120px}.hero-cover-text{font-size:1.5rem}.hero h1{font-size:1.3rem}.content-area{padding:0 1rem 3rem}.topbar{padding:.5rem 1rem}.month-header{padding:1rem 0 .4rem}.grade-bar{padding:.4rem 1rem;top:42px}.grade-chip{padding:.25rem .6rem;font-size:.72rem}}
 @media print{.sidebar,.topbar,.search-box,.topbar-actions,.hamburger,.overlay{display:none!important}.main{margin-left:0}.wk-body{display:block!important}.wk{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.hero-cover{display:none}}
 </style>
 </head>
@@ -110,6 +155,7 @@ mark{background:#fff3bf;border-radius:2px;padding:0 2px}
     <div class="sidebar-logo"><span class="dot"></span>薇閣行事曆</div>
     <div class="sidebar-subtitle">114 學年度第二學期 · 學生版</div>
   </div>
+  <div class="upcoming-section" id="upcomingSection"></div>
   <div class="sidebar-section">
     <div class="sidebar-section-title">月份導航</div>
     <div id="monthNav"></div>
@@ -137,6 +183,22 @@ mark{background:#fff3bf;border-radius:2px;padding:0 2px}
       <button class="btn-icon" id="btnPrint" title="列印"><span style="font-size:.9rem">&#128424;</span>列印</button>
     </div>
   </div>
+  <div class="brand-strip">
+    <a href="flyers.html" class="brand-strip-link" target="_blank">
+      <img class="brand-strip-logo" src="logo.png" alt="WeGoElite">
+    </a>
+    <span class="brand-slogan">學姐帶路 學習不迷路</span>
+  </div>
+  <div class="grade-bar" id="gradeBar">
+    <span class="grade-bar-label">我的年級</span>
+    <button class="grade-chip active" data-grade="all">全部</button>
+    <button class="grade-chip" data-grade="七">國七</button>
+    <button class="grade-chip" data-grade="八">國八</button>
+    <button class="grade-chip" data-grade="九">國九</button>
+    <button class="grade-chip" data-grade="高一">高一</button>
+    <button class="grade-chip" data-grade="高二">高二</button>
+    <button class="grade-chip" data-grade="高三">高三</button>
+  </div>
   <div class="hero">
     <div class="hero-cover"><span class="hero-cover-text">薇閣高中 114 行事曆</span></div>
     <h1>臺北市私立薇閣高級中學<br>一一四學年度第二學期及暑期重點行事曆</h1>
@@ -146,9 +208,13 @@ mark{background:#fff3bf;border-radius:2px;padding:0 2px}
       <span class="meta-item"><span class="mi">&#128203;</span>含暑期行事曆</span>
     </div>
   </div>
-  <div class="stats" id="stats"></div>
   <div class="content-area" id="contentArea"></div>
-  <div class="page-footer">臺北市私立薇閣高級中學 · 114 學年度第二學期及暑期重點行事曆（學生版）<br>此互動網頁由 AI 自照片轉錄製作，部分文字可能因原始影像品質而未完全準確，請以學校公告為準。</div>
+  <div class="page-footer">
+    <div class="footer-stats" id="stats"></div>
+    <div style="margin-top:.8rem">薇閣高中 114 學年度第二學期及暑期重點行事曆（學生版）<br>此互動網頁由 AI 自照片轉錄製作，部分文字可能因原始影像品質而未完全準確，請以學校公告為準。</div>
+    <div style="margin-top:1rem"><a href="flyers.html" target="_blank"><img src="logo.png" alt="WeGoElite" style="height:24px;opacity:.6"></a></div>
+    <div style="margin-top:.4rem;font-size:.7rem;color:#bbb">學姐帶路 學習不迷路</div>
+  </div>
 </div>
 </div>
 <script>
@@ -156,57 +222,337 @@ var DEPTS={academic:"教務處",intl:"國際處",student:"學務處",general:"�
 var DEPT_COLORS={academic:"green",intl:"orange",student:"red",general:"blue",counsel:"purple"};
 var DATA=[
 {month:"二月",id:"feb",weeks:[
-{n:1,dates:"2/14（五）開學日",items:[{d:"academic",evts:["2/2~3/16 全國英文作文比賽、中學生網站讀後心得比賽","2/20 開學"]},{d:"student",evts:["入學報到","返校日開學活動"]},{d:"counsel",evts:["新課綱 114-1 選課選社團開始截止"]}]},
-{n:2,dates:"2/15 — 2/21",items:[{d:"academic",evts:["2/23 開學","2/23-24 三對三籃球賽","2/24 語言及資訊類學科競試報名","3/2 九年級會考模擬志願選填","2/25 Coursera 平臺修課截止"]},{d:"intl",evts:["體驗營報名","2/23-3/2 日本黃金一週遊學"]},{d:"student",evts:["2/22（六）開學日","2/17 春聯春飾佈置"]},{d:"counsel",evts:["2 年級選組輔導"]}]}
+{n:1,dates:"2/8 — 2/14",items:[{d:"academic",evts:["2/2~3/16 全國英文作文比賽、中學生網站讀後心得比賽報名"]},{d:"student",evts:["進行四樓空調設備內機更新"]},{d:"counsel",evts:["9日教師114-1課程學習成果認證截止"]}]},
+{n:2,dates:"2/15 — 2/21",items:[{d:"student",evts:["16日除夕","17日春節","20日調整放假"]}]}
 ]},
 {month:"三月",id:"mar",weeks:[
-{n:3,dates:"2/22 — 2/28",items:[{d:"academic",evts:["靜態特色招生說明","4/24 高三分科測驗一次模","5/25 九年級三模","6/26 轉換第三學期測試成績"]},{d:"intl",evts:["雙語教育推廣活動","暑期交流計畫報名"]},{d:"student",evts:["2/23-3/2 交響校園運動","3/26 高三體能體操驗收"]}]},
-{n:4,dates:"3/1 — 3/7",items:[{d:"academic",evts:["2/1~6 國際 AP 考前準備","3/4 九年級學科成績單一次模","5/5-7 國中教育會考考場報名","6/6 美民奧林匹克競賽報名"]},{d:"intl",evts:["國際入學測驗及面試放榜","投資營（三）","校際辯論比賽 TAS Debate","高三高九跨部網課","高中志願服務選課公告","社團科學團更新報名"]},{d:"student",evts:["高中部運動會活動準備","社團活動報名提醒"]},{d:"general",evts:["本學期定點定人服務計畫","交全創意設計講座上課"]}]},
-{n:5,dates:"3/8 — 3/14",items:[{d:"academic",evts:["9-13 升學甄選特色報名甄選測試","10 九年級 A 班教","11 九年級 B 班聯考","11-12 大學繁星報名","13 高七八英文聽力檢定"]},{d:"intl",evts:["9-13 國際招選能力考","3/9~4/13 全民英語","Yale MUN","TOEFL/SAT 考試報名"]},{d:"student",evts:["園藝社團種植活動方案","日照關懷通報機制","12 複合式防災活動演習"]},{d:"counsel",evts:["14-15 高中升學大學簡介","九年級高中部銜接補習課程"]}]},
-{n:6,dates:"3/15 — 3/21",items:[{d:"academic",evts:["16-17 八年級愛田教","18 公告大學繁星結果通報","19 九年級升學選填表","19-20 七年級孝仁田教","19-25 科技大學申請人數統計","國中第二週考通知","高國中一次段考考程及範圍公布"]},{d:"intl",evts:["15（日）全民英語能力鑑定","16-20 全國語能力模擬測驗"]},{d:"student",evts:["16 高中社團訓練聽闖關體驗","20 高中社團選社大聯盟","碳足跡偵測校區導覽","防疫加溫宣導"]},{d:"general",evts:["節能教育推動"]},{d:"counsel",evts:["18 班級家長委員會議公告","7 年級選課定表公告上線","高中生選課志願輔導"]}]},
-{n:7,dates:"3/22 — 3/28",items:[{d:"academic",evts:["24-25 大學個人申請通知","本週起復課課程暫停","27 國際閱讀力測驗"]},{d:"intl",evts:["23-27 國際課力結合課程","27 國際閱讀能力檢定 16:15~17:05"]},{d:"student",evts:["23 高中大教室課程","防疫教師獎勵座談","公告投考日繁星相關照顧"]},{d:"counsel",evts:["新生選課公告大學申請","安全衛生教育宣導","4 月份家長教師聯席"]}]}
+{n:3,dates:"2/22 — 2/28",items:[{d:"academic",evts:["23日開學","23、24日高三前五學期繁星成績上傳","2/23~3/9 國中藝術才能班術科報名","24日高三分科科目第一次模擬考","25日九德、三康且教，大學學測成績公布","26日轉發高三學測成績與術科成績單","高一二補考（暫）"]},{d:"intl",evts:["2/23~3/30 全民英檢中高級聽讀一日考報名","25日暑期國際課程暨各國說明會（暫）","國七全民英檢初級寫作模擬練習（暫）"]},{d:"student",evts:["23日九年、高一教室佈置，開始114-2學期班級夜自習及混合編班夜自習","2/23~3/2 友善校園週","26日高三體服歸還"]},{d:"general",evts:["22日（六）常態推薦說明會（暫）","輔導志工開始服務"]},{d:"counsel",evts:["26日常態推薦說明會（暫）","輔導志工開始服務","27日調整放假"]}]},
+{n:4,dates:"3/1 — 3/7",items:[{d:"academic",evts:["2、3日中元戶外教學","3、4日九年級升學說明＋一次模考","4日臺北市科展線上報名截止（暫）","5、6日一丁戊己戶外教學","5~7日國中教育會考報名（暫）","6日資訊奧林匹克四級賽"]},{d:"intl",evts:["2~6日確認AP考試報名","4日二四家長會（暫）","7、8日台灣美國學校辯論比賽 TAS Debate（暫）"]},{d:"student",evts:["2日全校線上朝會，友善校園宣導，高中社團開社","2~6日國中部社團申請","5日實施114-2學期防災疏散演練（預演）","6日高三國九月一軒部訓練開始，中社團、浴於復及自習暫停","31期文藝獎得獎公告（暫）","健康促進學校豐富：視力保健","3月份醫療志工服務","區公所到校辦理身分證（暫）"]},{d:"general",evts:["2日常態推薦校內申請截止","3/3~6/14 常態推薦及申請","國防醫學院網路報名及應屆文件（暫）","全部學科認證查驗及申請"]},{d:"counsel",evts:["高中生涯輔導大學校系介紹（一）"]}]},
+{n:5,dates:"3/8 — 3/14",items:[{d:"academic",evts:["9~13日升學補習班特色招選報名及考試","10日九年A班田教","11日九年B班田教","11、12日大學繁星報名及成績截止","13日國七八英文歌唱比賽"]},{d:"intl",evts:["9~13日國際能力考試學測認證（暫）","3/9~4/13 全民英語檢初級聽讀報名","13~15日國會模擬 Yale MUN","14日（六）SAT考試（微閱考場）全民英語檢初級說讀考試日","一席班與建測驗鑑識"]},{d:"student",evts:["9日高中社團活動，高國中一學期社團報名開始","12日複合式防災緊急驗收演練","13日國中社團九班一教室佈置截止，北部大學課程（高一甲乙丙）（暫）","交通安全宣導"]},{d:"general",evts:["更換飲水機濾心"]},{d:"counsel",evts:["14、15日高中社會組台大醫院實習（暫）","九以高中興趣測驗施測（直升班）","全部學科認證申請截止","高中生涯輔導大學校系介紹（二）"]}]},
+{n:6,dates:"3/15 — 3/21",items:[{d:"academic",evts:["16、17日八年忠孝愛田教","18日公告大學繁星篩選推甄結果","19日九年級升學輔導家長會（暫）","19、20日七忠孝仁田教","19~25日科技大學申請入學","國高一二週考通知","高國中夜間課程開始","公告第一次段考考程及範圍"]},{d:"intl",evts:["15日（日）全民英語初級聽讀考試日","16~20日國際能力口試"]},{d:"student",evts:["16日高中社團活動","20日國中社團，北部大學課程（高一丁戊己）（暫）","健康促進學校豐富：愛滋病防治宣導"]},{d:"general",evts:["18日班親委員會公告家長推薦「第一屆至第七屆學群」錄取結果暨「第八屆學群」第一階段推薦結果","18~20日115學年度身心障礙學生升學大專校院鑑試","20~22日115學年度身心障礙學生升學大專院校聯試"]},{d:"counsel",evts:["九年級高中興趣測驗個別諮商（直升班）","高中生涯輔導大學校系介紹（三）"]}]},
+{n:7,dates:"3/22 — 3/28",items:[{d:"academic",evts:["24、25日大學個人申請報名及繳費","本週夜間課程暫停"]},{d:"intl",evts:["23~27日國際能力口試及考試","27日國際閱讀能力檢定 16:15~17:05 三年教室"]},{d:"student",evts:["23日高中大教室課堂","防制詐騙宣導，校車搭乘安全規範","公告段考日整潔相關時程調整"]},{d:"counsel",evts:["輔導志工暫停服務"]}]}
 ]},
 {month:"四月",id:"apr",weeks:[
-{n:8,dates:"3/29 — 4/4（清明連假）",items:[{d:"academic",evts:["3/29~4/9 高中段試入學測驗","30-31 第一次段考","大學個人進入學第一次","4/2~4/6 兒童節清明節連假"]},{d:"intl",evts:["國際科學課程合作"]},{d:"student",evts:["國際輔導","兒童清明連假安全提醒"]}]},
-{n:9,dates:"4/5 — 4/11",items:[{d:"academic",evts:["八年級暑假研習田教","8 九年級 A 田教","9 高三分科第二次聯考","10 六年級成績紀錄","教育會考準備推動"]},{d:"intl",evts:["7 全球信息二次檢考","三月份初級結訓"]},{d:"student",evts:["全國假期上學通報登記"]},{d:"counsel",evts:["4/7~5/31 申請入學指定項目","一次模成績報告"]}]},
-{n:10,dates:"4/12 — 4/18",items:[{d:"academic",evts:["13-14 八年級暑假選田教","16-17 七年級優選田教","17 聖文科科技入門課程","國語文競賽"]},{d:"intl",evts:["13-17 國際閱讀報告課程","學期報告合格發表公告","17 區域語言比賽","18（六）全民英語模擬考"]},{d:"student",evts:["13 高中社團運動期間練習","報名及預甄試截止","17 高中社團評鑑","環境教育寵物植物福利週","交通安全宣導"]},{d:"general",evts:["入學簡介"]},{d:"counsel",evts:["13-14 高三北部學區選課確認","114 學校第 2 學期閱讀專案及多元選修確認"]}]},
-{n:11,dates:"4/19 — 4/25",items:[{d:"academic",evts:["20 臺北市科展參觀作品","20-21 和平街開聯運營課程","21 高北市科展參觀營區","高階輔導轉報名","21-22 九年級升學選田教"]},{d:"intl",evts:["19（日）全民英語高級測驗","20-24 閱讀報告"]},{d:"student",evts:["校慶選拔準備","頒獎高國中期高雙贊量測分析"]},{d:"counsel",evts:["24-29 科技校園網站公告報名確認"]}]}
+{n:8,dates:"3/29 — 4/4（清明連假）",items:[{d:"academic",evts:["3/29~4/9 高中免試入學第二次模擬選填（暫）","30、31日第一次段考（暫）","31日大學申請入學第一階段篩選結果","1、2日八信和平田教","2日臺北市科展作品說明書審查結果公告（暫）","本週段考日夜間課程暫停"]},{d:"student",evts:["健康促進學校豐富：健保/用藥安全宣導","4月份家長醫療志工服務"]},{d:"counsel",evts:["31日班親委員會公告大學申請入學第一階段、四技申請入學一階段結果，審生上網報名面試結果","1日大學申請第一階段及四技申請入學第一階段篩選結果復查截止","輔導志工暫停服務","全部學科認證考試"]}]},
+{n:9,dates:"4/5 — 4/11",items:[{d:"academic",evts:["7日九年B班田教","8日九年A班田教","9日高三分科第二次模考","10日九年級田教，寄發國中教育會考准考證","公告高三第二次段考考程及範圍","國文週","寄發段考成績給家長"]},{d:"intl",evts:["7日全校線上朝會，發放二三月份班級出席獎勵","9日國八HPV第二劑疫苗施打","10日國中社團，北部大學課程（高一辛壬）（暫）","11日（六）羽球賽（暫）","友善校園宣導——同學間之合宜互動"]},{d:"general",evts:["6日團體配班","飲用水水質檢測"]},{d:"counsel",evts:["6日高三畢生114-2學程導師成果上傳及送出認證截止","4/7~5/31 申請入學指定項目甄試指導","8日高三教師114-2學程導師成果認證截止","8日高三畢生學測成績以60級分以上選傳錄取機構","9日高三畢生114學年度多元表現上傳截止，高三學生勾選114學年度課程學習成果及多元表現","10、13日高三學生核對課程學習成果及多元表現件數","10~15日薈萃資料網路上傳測試系統開放，高三學生檢視及學習歷程中央資料庫之檔案紀錄"]}]},
+{n:10,dates:"4/12 — 4/18",items:[{d:"academic",evts:["13、14日八智勇愛田教","16、17日七愛信義田教","17日臺北市科展入選作品送展（暫）","國語文競賽"]},{d:"intl",evts:["13~17日國際能力口試專題報告週","17日三年級成果發表會（暫）","18日（六）全民英檢中級說寫考試日","國九全民英檢中級聽讀模擬練習"]},{d:"student",evts:["13日高中社團活動，預開好聲音及迎新節目報名開始","16日高國一二、九直、九德學校日（暫），以上年段夜自習暫停乙次","17日國中社團","環境教育：愛物惜福做環保（暫）","交通安全宣導（認識車輛乘客安全）"]},{d:"counsel",evts:["13、14日三至台北市學習歷程系統檢核資料，確認收訖明細","15日學校完成提交高三學生114學年度第2學期基本資料，114學年度課程學習成果及多元表現"]}]},
+{n:11,dates:"4/19 — 4/25",items:[{d:"academic",evts:["20日臺北市科展參展作品初審（暫）","20、21日七和平智田教","21日臺北市科展參展作品複審（暫）","21、22日九年級升學班第一次模考","23~25日二乙丁丁田教","23~30日國九升學班申請變更免試入學就學區","24日高三第二次段考（暫），臺北市科展拆展（暫）","國高一二週考通知"]},{d:"intl",evts:["19日（日）全民英檢中級說寫考試日","20~24日國際能力口試專題報告","23日美國超愛薈萃補強","九直國際能力期中考"]},{d:"student",evts:["20日高中社團活動","健康促進學校豐富：健康體位宣導"]},{d:"general",evts:["24~29日科技校院網站公告彈性報名確認"]},{d:"counsel",evts:["1日勞動節","4/30~5/5 大學申請入學、科技校院申請入學通過篩選者上傳第二階段備審資料（勾選學習歷程檔案）至甄選委員會"]}]}
 ]},
 {month:"五月",id:"may",weeks:[
-{n:12,dates:"4/26 — 5/2",items:[{d:"academic",evts:["國中第二週段考","28 高三分科第三次模考","高三第六學期進修","次段考考程及範圍公布","APCS 數位應用"]},{d:"intl",evts:["27-30 國際閱讀能力考試","高中社團運動選拔"]},{d:"student",evts:["27 高中社團連動","社團成果分享活動"]},{d:"counsel",evts:["4/30~5/6 大學申請入學審查"]}]},
-{n:13,dates:"5/3 — 5/9",items:[{d:"academic",evts:["2（六）SAT 考試","6 高三分科第三次模擬考","轉任遷置輔導通知"]},{d:"intl",evts:["9（六）全民英語能力","甄選課程考試計畫"]},{d:"student",evts:["校外上線參觀高中社"]},{d:"counsel",evts:["5 月份家長聯繫志工輔導計劃","公告投考日預案表相關時程"]}]},
-{n:14,dates:"5/10 — 5/16（國中教育會考）",items:[{d:"academic",evts:["12-13 高級第二及國九第二次分科模考","14-16 二學期成績辦教","15 九年級 16:00 集考","16（六）17（日）國中教育會考","高三城考"]},{d:"intl",evts:["11-15 AP 考試"]},{d:"student",evts:["15 高中社區及畢業活動","全國體健體委推薦","防疫教師健康運動落實"]},{d:"counsel",evts:["11-12 高三選填通報一階段提交","5/4~5/8 學期課程檢討","科技校院進修指定選項目計劃"]}]},
-{n:15,dates:"5/17 — 5/23",items:[{d:"academic",evts:["18-22 五年級優先免試入學報名","19 九年級 8 日教","21-23 二次模擬考體系報告","發放校考成績總報表"]},{d:"intl",evts:["5/18~6/15 全國各校國際報名"]},{d:"student",evts:["18 高中社團運動聯合","20 七年級校外教學生活教育","八年級選課確認及公告清查"]},{d:"counsel",evts:["八年級選課確認志願選課報告","講座活動選課報告通知"]}]},
-{n:16,dates:"5/24 — 5/30",items:[{d:"academic",evts:["28-29 八/C 聯考體田教","中考備戰課程第一階選拔","27 高等閱讀能力檢定","計劃升學備選報名"]},{d:"intl",evts:["24（日）全民英語測驗","29 高等閱讀能力檢定","教育見學旅行準備安排"]},{d:"student",evts:["社團活動成果發表","期末安全宣導"]},{d:"counsel",evts:["5/25~6/5 高三各部聯合交流","科技校院網站公告成績（5/27）","錄取名單公告（5/29 前）"]}]}
+{n:12,dates:"4/26 — 5/2",items:[{d:"academic",evts:["28日九直A班田教","29日九直B班田教","國高一二週考通知","公告高國一二及國九第二次段考考程及範圍"]},{d:"intl",evts:["27~30日國際能力口試學期報告，三美期末考場","30日國內班轉國際班考試名額截止，APCS數位作品集上傳截止","1日美國大學入學"]},{d:"student",evts:["27日高中社團活動","健康促進學校豐富：健康體位宣導"]},{d:"counsel",evts:["4/30~5/5 大學申請入學、科技校院申請入學通過篩選者上傳第二階段備審資料（勾選學習歷程檔案）至甄選委員會"]}]},
+{n:13,dates:"5/3 — 5/9",items:[{d:"academic",evts:["6日高三分科第三次模擬考，專任會議","7、8日上傳高三第六學期成績至甄選委員會","本週夜間課程暫停"]},{d:"intl",evts:["2日（六）SAT考試","4~8日AP Art & Design作品集上傳截止日","8日AP Art & Design作品繳交截止","9日（六）全民英檢中級聽讀考試日"]},{d:"student",evts:["4日全校線上朝會，高中社團活動","8日國中社團，預開好聲音及迎新節目報名截止","公告段考日整潔相關時程調整","5月份家長醫療志工服務","健康中心全校之「身高體重視力通知單」發放"]},{d:"counsel",evts:["輔導志工暫停服務"]}]},
+{n:14,dates:"5/10 — 5/16（國中教育會考）",items:[{d:"academic",evts:["12、13日高國一二及國九第二次段考（暫）","14~16日二甲戊己田教","15日九年級16:00集合","16日（六）、17日（日）國中教育會考","高三補考","本週段考日及段考日前夜間課程暫停"]},{d:"intl",evts:["11~15日AP考試"]},{d:"student",evts:["15日國中社團，北部大學課程（國七忠孝仁愛）（暫）","高一、八年級認識游泳課程安全","環境教育：能源教育議題","防制校園霸凌宣導"]},{d:"counsel",evts:["11、12日高三通過第一階段篩選之學生上網查詢第六學期修課紀錄","5/14~5/31 申請入學、繁星推薦第八類群學生至各大學及科技校院進行指定項目甄試","輔導志工暫停服務"]}]},
+{n:15,dates:"5/17 — 5/23",items:[{d:"academic",evts:["18~22日五年優先免試入學報名及考試","19日九直B班田教","21~23日二壬辛田教","英語週、英語書字比賽（暫）","寄發段考成績給家長"]},{d:"intl",evts:["5/18~6/15 全民英檢中級聽讀暨一日考報名","18~22日AP考試","國內班轉國際班筆試"]},{d:"student",evts:["18日高中社團活動","20日校內西式桌球賽（國七八），高中班際排球賽（下午）","21日預開好聲音預賽及迎新節日甄選（暫）","22日國中社團，北部大學課程（國七信義和平）（暫），高一八鐵認識游泳課程開始","交通安全宣導活動"]},{d:"counsel",evts:["5/25~6/5 高三各校招交大學聯選擇增回與填寫學習歷程資料","科技校院網站公告成績（5/27日前）","科技校院網站公告正式、錄取生名單（5/29日前）"]}]},
+{n:16,dates:"5/24 — 5/30",items:[{d:"academic",evts:["28、29日八仁義禮田教"]},{d:"intl",evts:["24日（日）全民英檢中高級聽讀暨一日考試日","27日暑期國際課程各國行前說明會（暫）","國內班轉國際班口試"]},{d:"student",evts:["25日高三畢業教育旅行文化體驗之旅國際教育旅行","29日畢業典禮預演（＋），國中社團，高二甲丁丁辛國際教育旅行文化體驗","健康促進學校豐富：口腔衛生/菸害防治"]},{d:"counsel",evts:["5/25~6/5 高三各校招交大學聯選擇增回與填寫學習歷程資料","科技校院網站公告成績（5/27日前）","科技校院網站公告正式、錄取生名單（5/29日前）"]}]}
 ]},
 {month:"六月",id:"jun",weeks:[
-{n:17,dates:"5/31 — 6/6",items:[{d:"academic",evts:["1-2 一年級暑期田教","3-16 大學分科測驗報名","5 國中教育會考成績公布","公布九年級直升班三次模考考程及範圍","7/27 SAT 全球版"]},{d:"intl",evts:["七八年級英語實力測驗成績","15 全國英語測驗報名截止"]},{d:"student",evts:["全校師生園遊會活動","五月份班級輔導員大聯盟"]},{d:"counsel",evts:["更換選社","高三統計通知第二次"]}]},
-{n:18,dates:"6/7 — 6/13",items:[{d:"academic",evts:["8-9 八年級國中田教","分發結果公告","11 大學申請入學統一（審）","第七八年級一週考試","公告高三第二次段考考程及範圍"]},{d:"intl",evts:["國際閱讀能力測驗（下）"]},{d:"student",evts:["期末教師教學成果活動","各班推薦優良學生獎勵表揚"]},{d:"general",evts:["飲用水安全檢測"]},{d:"counsel",evts:["高三生學成績 60 級分以上公告","10-13 高三選填性別個輔課程確認"]}]},
-{n:19,dates:"6/14 — 6/20",items:[{d:"academic",evts:["15-16 七年級聯考田教","16-18 特色招生考試分科","18-23 國際復選報名及試入學"]},{d:"intl",evts:["15-18 國際閱讀能力口試檢定及第三次報告課程","6/15~7/20 全民英語測驗報名"]},{d:"student",evts:["15 高中社團聯合運動","公告投考日預案表調整"]},{d:"general",evts:["19 國際平和學園活動"]}]},
-{n:20,dates:"6/21 — 6/27",items:[{d:"academic",evts:["校內升學課程研修三次輔導","本週起復課課程暫停結束"]},{d:"intl",evts:["21（日）選課聯合課程","22-26 國際閱讀能力口試確認","26 國際閱讀報告"]},{d:"student",evts:["25 暑期教室淨化","26-30 高二閱讀教學暨講座"]},{d:"counsel",evts:["輔導志工記錄","期末輔導報告"]}]},
-{n:21,dates:"6/28 — 7/4",items:[{d:"academic",evts:["29-30 高中免試入學報名三階段","畢業論文報名提交"]},{d:"intl",evts:["閱讀課程選課（國際）","2-8 日本暑期遊學課程","7/3~9/4 全民英語中高級選拔"]},{d:"student",evts:["30 高期一年級畢業論文","31 高部教學場地報名"]},{d:"counsel",evts:["輔導課輔助","飲用水水質檢測"]}]}
+{n:17,dates:"5/31 — 6/6",items:[{d:"academic",evts:["1、2日一壬辛田教","3~16日大學分科測驗報名","5日轉發國中教育會考成績摘要","公告九年級直升班第三次段考考程及範圍"]},{d:"intl",evts:["1日七八年級英檢班教，1~15日全民英檢中高級認證報名","6日（六）SAT考試（微閱考場），主任英語初級聽讀考試日"]},{d:"student",evts:["1日全校線上朝會，高中社團活動","2日發放五月份班級出席獎勵校刊報","3日國中社團（最後一次），國中社團成果發表，國八班及混合編班校夜自習暫停乙次","5日畢業典禮","6月份家長醫療志工服務"]},{d:"general",evts:["更換飲水機濾心"]},{d:"counsel",evts:["1~12日高三入班進行高一及九直聽經驗分享議題整合","3日聯繫大學申請入學網路填登","4、5日申請入學錄取生至認證","大學公布申請入學、繁星推薦第八類群部分校系名額備查（6/1前）"]}]},
+{n:18,dates:"6/7 — 6/13",items:[{d:"academic",evts:["8、9日八德誠信田教","10日九直A班田教","11日大學申請入學統一分發結果公告","國七入學報到","公告高三第三次段考考程及範圍"]},{d:"intl",evts:["11日日本薰陶中交流國行前說明會（暫）","九直國際能力期末考"]},{d:"student",evts:["8日高中社團活動","12日國中社團，北部大學課程（國七智勇愛禮）（暫），高二國際教育旅行行前說明會"]},{d:"general",evts:["7日（六）"]},{d:"counsel",evts:["11日115學年度身心障礙學生升學大專校院鑑試統一分發結果公告，甄選委員會公告統一分發結果","11~14日常態推薦「第八類群」錄取生及中聯入學報名正式備取生報到，科技校院正式錄取生報到","12日申請入學統一分發結果復查截止"]}]},
+{n:19,dates:"6/14 — 6/20",items:[{d:"academic",evts:["15、16日七勇愛田教","16~18日特色招生考試分發入學報名","17、18日九年級直升班升學說明第二次模考（暫）","18~25日五年聯合免試入學報名，基北免志願選填","國七八高一週考通知","本週高二夜間課程暫停","公告國七八及高一第三次段考考程及範圍"]},{d:"intl",evts:["15~18日國際能力口試週，高三畢業典禮成績專題報告上傳至海外大學","6/15~7/20 全民英檢初級說寫報名","20日（六）暑期國際課程美國團/澳洲團出團（暫）"]},{d:"student",evts:["15日高中社團活動","公告段考日整潔相關時程調整"]},{d:"counsel",evts:["19日端午節"]}]},
+{n:20,dates:"6/21 — 6/27",items:[{d:"academic",evts:["24、25日高二第三次段考","本週夜間課程暫停"]},{d:"intl",evts:["21日（六）暑期國際課程加拿大團出團（暫）","22~26日國際能力口試週","26日國際能力期末考"]},{d:"student",evts:["25日高二教室淨空（暫）","26日114-2學期班級夜自習及混合編班夜自習結束（暫定，依期末考時間訂之）","26~30日高二國際教育旅行","公告段考日整潔相關時程調整"]},{d:"counsel",evts:["輔導志工暫停服務"]}]},
+{n:21,dates:"6/28 — 7/4",items:[{d:"academic",evts:["29、30日國七八及高一第三次段考（暫），高中免試入學集體報名","本週段考日夜間課程暫停"]},{d:"intl",evts:["1日暑期國際課程英國團出團（暫），中交流團赴日（暫）","7/3~9/4 全民英檢中高級聽讀暨一日考報名"]},{d:"student",evts:["30日高一教室淨空，國七八九教室淨空及搬遷教室（暫）"]},{d:"general",evts:["1日推德三維護冷氣工程","飲用水水質檢測"]},{d:"counsel",evts:["輔導志工暫停服務"]}]}
 ]},
 {month:"七月（暑期）",id:"jul",summer:true,weeks:[
-{n:22,dates:"7/5 — 7/11（暑假開始）",items:[{d:"academic",evts:["7 公告入學測驗榜","8 高中全國入學大學甄選","9 全考試入學統一考試","10 暑期教育課程活動","11-12 分科測驗"]},{d:"counsel",evts:["7-12 分科甄選認證錄取排名及生涯輔導"]}]},
-{n:23,dates:"7/12 — 7/18",items:[{d:"academic",evts:["15 國際課程甄選認證計劃","AP 成績公告","7/20~8/21 高三暑期課程","25（六）全民英語測驗"]},{d:"intl",evts:["22 暑期課程開設","25（六）全民英語測驗"]},{d:"student",evts:["20 高三國九暑選拔營區"]}]},
-{n:"24-25",dates:"7/19 — 8/1",items:[{d:"academic",evts:["7/27~8/21 高級暑假課程一階段","29 大學分科考試成績公告"]},{d:"intl",evts:["7/29~8/4 高三交流考查選拔"]},{d:"counsel",evts:["29 分科甄選成績錄取公告","31 第三大學分發入學志願填報 13:00~16:00","8/1~8/4 高三大學分發入學"]}]}
+{n:22,dates:"7/5 — 7/11",items:[{d:"academic",evts:["7日免試入學榜放榜，公告分科測驗場分配","9日免試入學報到","10日高三考場佈場","11日（六）、12日（日）分科測驗","盤點設備"]},{d:"intl",evts:["8日暑期國際課程澳洲團返台（暫）","10日暑期國際課程加拿大團返台（暫）"]},{d:"counsel",evts:["7~12日分科測驗突發備病考生應考服務申請"]}]},
+{n:23,dates:"7/12 — 7/18",items:[{d:"academic",evts:["15日國書館設備維護統計及預計"]},{d:"intl",evts:["12日（日）暑期國際課程美國團返台（暫）","AP成績公布"]},{d:"student",evts:["20日高三國九迎選幹部，教室佈置開始","23、24日新生訓練"]}]},
+{n:24,dates:"7/19 — 7/25",items:[{d:"academic",evts:["20~22日教學準備週","7/20~8/21 高國三暑期輔導（暫）"]},{d:"intl",evts:["22日暑期國際課程英國團返台（暫）","25日（六）全民英檢中高級說寫考試日"]},{d:"student",evts:["20日高三國九迎選幹部，教室佈置開始","23、24日新生訓練"]}]},
+{n:25,dates:"7/26 — 8/1",items:[{d:"academic",evts:["7/27~8/21 高國一二暑期輔導（暫）","29日大學分科測驗成績公布","公告高中補考名單","高三模考（暫）"]},{d:"intl",evts:["7/29~9/2 全民英檢初級聽讀報名"]},{d:"student",evts:["27日高國一、二迎選幹部，教室佈置開始","31日校慶籌備會議，國七八入學人數彙計表及最低登記標準表"]},{d:"counsel",evts:["29日公布分科測驗成績，招生名額（含回流名額）、組合成績入學人數彙計表及最低登記標準表","7/29~8/4 高三統交分發入學繳費記分發志願","3/31日13:00~16:00 高三大學分發入學選填志願輔導說明會（線上）","8/1~8/4 高三大學分發入學網路登記分發志願"]}]}
 ]},
 {month:"八月（暑期）",id:"aug",summer:true,weeks:[
-{n:26,dates:"8/2 — 8/8",items:[{d:"academic",evts:["高三排序結輔助課程結業","暑期課程報名通知"]},{d:"intl",evts:["超新星計課預出通知","首席 3v3 籃球賽"]},{d:"counsel",evts:["甄選確認暑假選課確認","暑假期間學生輔導"]}]},
-{n:27,dates:"8/9 — 8/15",items:[{d:"academic",evts:["暑期課程教學 SAT 模考","檢定日 SAT 考前準備"]},{d:"intl",evts:["15（六）暑期學生會 3v3 籃球賽"]},{d:"counsel",evts:["15-16 北園生科技選課確認","高七智力測驗推動加課"]}]},
-{n:28,dates:"8/16 — 8/22",items:[{d:"academic",evts:["21 暑期課程結業通知","8/21~9/24 全民英語中級報名"]},{d:"student",evts:["29 返校清潔消毒"]}]},
-{n:"收假",dates:"8/23 — 8/31（收假準備）",items:[{d:"student",evts:["31 高二 114 學年度暑假活動結束","暑假多元表現上傳通知結業"]},{d:"counsel",evts:["完成各優異資優推薦申請","輔導志工服務報告"]}]}
+{n:26,dates:"8/2 — 8/8",items:[{d:"academic",evts:["7日高三證件照拍攝（暫）"]},{d:"intl",evts:["5日一壬、三壬家長會（暫）"]},{d:"student",evts:["6日7:35全校幹部訓練","7日迎新彩排（一），國中班際3vs3籃球賽"]},{d:"counsel",evts:["8/1~8/4 高三大學分發入學網路登記分發入學","國七新生例行計畫","輔導志工招募與甄選"]}]},
+{n:27,dates:"8/9 — 8/15",items:[{d:"intl",evts:["15日（六）全民英檢中級聽讀暨一日考試日，SAT考試（微閱考場）"]},{d:"student",evts:["14日預開好聲音決賽及迎新晚會（國七、高一二）","15日（六）夏季盃3vs3籃球賽（暫）"]},{d:"counsel",evts:["13日大學考試入學分發錄取公告","15、16日北醫醫生醫科技微課程（暫）","國七智力測驗施測","祖父母節宣導"]}]},
+{n:28,dates:"8/16 — 8/22",items:[{d:"academic",evts:["21日暑期輔導結束"]},{d:"intl",evts:["8/21~9/24 全民英檢中級說寫報名"]},{d:"student",evts:["29日洗水塔、消毒"]}]},
+{n:"預備週",dates:"8/23 — 8/31（收假準備）",items:[{d:"counsel",evts:["31日高一二114學年度學習歷程多元表現上傳截止","馬偕醫學營（暫）","北醫醫學營（暫）","實驗國異學生全部學科認證年限級暑期及申請","輔導志工開始服務"]}]}
 ]}
 ];
 var allExpanded=false,activeDept="all";
 function countEvents(){var t=0,b={academic:0,intl:0,student:0,general:0,counsel:0},w=0;DATA.forEach(function(g){w+=g.weeks.length;g.weeks.forEach(function(wk){wk.items.forEach(function(i){t+=i.evts.length;b[i.d]=(b[i.d]||0)+i.evts.length})})});return{total:t,byDept:b,weekCount:w}}
-function renderStats(){var s=countEvents();document.getElementById("stats").innerHTML='<div class="stat-card"><div class="stat-num">'+s.total+'</div><div class="stat-label">項活動</div></div><div class="stat-card"><div class="stat-num">'+s.weekCount+'</div><div class="stat-label">週</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.academic+'</div><div class="stat-label">教務處</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.intl+'</div><div class="stat-label">國際處</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.student+'</div><div class="stat-label">學務處</div></div><div class="stat-card"><div class="stat-num">'+s.byDept.counsel+'</div><div class="stat-label">輔導處</div></div>'}
+function renderStats(){var s=countEvents();document.getElementById("stats").innerHTML='<span>'+s.total+' 項活動</span><span>'+s.weekCount+' 週</span><span>教務 '+s.byDept.academic+'</span><span>國際 '+s.byDept.intl+'</span><span>學務 '+s.byDept.student+'</span><span>輔導 '+(s.byDept.counsel||0)+'</span><span>總務 '+(s.byDept.general||0)+'</span>'}
 function renderMonthNav(){var h="";DATA.forEach(function(g){var wc=g.weeks.length;h+='<a class="sidebar-link" href="#month-'+g.id+'" data-navlink><span class="icon">'+(g.summer?"&#9728;":"&#128197;")+"</span>"+g.month+'<span class="badge">'+wc+"週</span></a>"});document.getElementById("monthNav").innerHTML=h}
-function renderContent(){var area=document.getElementById("contentArea");var html="";DATA.forEach(function(group){var isSummer=group.summer;html+='<div class="month-header" id="month-'+group.id+'"><span class="month-name">'+group.month+"</span></div>";group.weeks.forEach(function(w){var depts=w.items.map(function(i){return i.d});var dots=depts.map(function(d){return'<span style="background:var(--'+DEPT_COLORS[d]+')"></span>'}).join("");var evtCount=w.items.reduce(function(s,i){return s+i.evts.length},0);var label=typeof w.n==="number"?"第 "+w.n+" 週":w.n;html+='<div class="wk" data-wk><div class="wk-head"><span class="wk-arrow">&#9654;</span><span class="wk-tag'+(isSummer?" summer":"")+'">'+label+'</span><span class="wk-title">'+w.dates+'</span><span class="wk-dots">'+dots+'</span><span class="wk-cnt">'+evtCount+" 項</span></div>"+'<div class="wk-body">';w.items.forEach(function(item){html+='<div class="dept-block" data-dept="'+item.d+'"><div class="dept-name '+item.d+'">'+DEPTS[item.d]+"</div>";item.evts.forEach(function(e){html+='<div class="evt-row"><span class="evt-bullet '+item.d+'"></span><span class="evt-text">'+e+"</span></div>"});html+="</div>"});html+="</div></div>"})});area.innerHTML=html}
+function renderWeekHtml(w, isSummer) {
+  var depts = w.items.map(function(i){return i.d});
+  var dots = depts.map(function(d){return'<span style="background:var(--'+DEPT_COLORS[d]+')"></span>'}).join("");
+  var evtCount = w.items.reduce(function(s,i){return s+i.evts.length},0);
+  var label = typeof w.n === "number" ? "第 "+w.n+" 週" : w.n;
+  var html = '<div class="wk" data-wk><div class="wk-head"><span class="wk-arrow">&#9654;</span><span class="wk-tag'+(isSummer?" summer":"")+'">'+label+'</span><span class="wk-title">'+w.dates+'</span><span class="wk-dots">'+dots+'</span><span class="wk-cnt">'+evtCount+" 項</span></div>"+'<div class="wk-body">';
+  w.items.forEach(function(item){html+='<div class="dept-block" data-dept="'+item.d+'"><div class="dept-name '+item.d+'">'+DEPTS[item.d]+"</div>";item.evts.forEach(function(e){html+='<div class="evt-row"><span class="evt-bullet '+item.d+'"></span><span class="evt-text">'+e+"</span></div>"});html+="</div>"});
+  html += "</div></div>";
+  return html;
+}
+
+function renderContent() {
+  var area = document.getElementById("contentArea");
+  var now = new Date();
+  var pastHtml = "";
+  var futureHtml = "";
+  var pastWeekCount = 0;
+  var lastPastMonth = "";
+
+  DATA.forEach(function(group) {
+    var isSummer = group.summer;
+    var monthHeaderHtml = '<div class="month-header" id="month-'+group.id+'"><span class="month-name">'+group.month+"</span></div>";
+    var hasCurrentOrFuture = false;
+    var hasPast = false;
+    var monthFutureWeeks = "";
+    var monthPastWeeks = "";
+
+    group.weeks.forEach(function(w) {
+      var range = parseDateRange(w.dates);
+      var isPast = range && range.end < now;
+      var weekHtml = renderWeekHtml(w, isSummer);
+
+      if (isPast) {
+        hasPast = true;
+        pastWeekCount++;
+        monthPastWeeks += weekHtml;
+      } else {
+        hasCurrentOrFuture = true;
+        monthFutureWeeks += weekHtml;
+      }
+    });
+
+    if (hasPast) {
+      pastHtml += '<div class="month-header"><span class="month-name">' + group.month + "</span></div>" + monthPastWeeks;
+      lastPastMonth = group.month;
+    }
+    if (hasCurrentOrFuture) {
+      futureHtml += monthHeaderHtml + monthFutureWeeks;
+    }
+  });
+
+  var html = "";
+  if (pastWeekCount > 0) {
+    html += '<div class="archive-wrapper" id="archiveWrapper">';
+    html += '<div class="archive-toggle" id="archiveToggle">';
+    html += '<span class="archive-arrow">&#9654;</span>';
+    html += '<span class="archive-label">已過去的行事曆</span>';
+    html += '<span class="archive-count">' + pastWeekCount + ' 週（2月 — ' + lastPastMonth + '）</span>';
+    html += '</div>';
+    html += '<div class="archive-content" id="archiveContent">' + pastHtml + '</div>';
+    html += '</div>';
+  }
+  html += futureHtml;
+  area.innerHTML = html;
+
+  // Archive toggle
+  var toggle = document.getElementById("archiveToggle");
+  if (toggle) {
+    toggle.addEventListener("click", function() {
+      var wrapper = document.getElementById("archiveWrapper");
+      wrapper.classList.toggle("open");
+    });
+  }
+}
 document.addEventListener("click",function(e){var head=e.target.closest(".wk-head");if(head){var card=head.closest(".wk");if(card)card.classList.toggle("open");return}var deptBtn=e.target.closest("[data-filter]");if(deptBtn){var d=deptBtn.getAttribute("data-filter");activeDept=d;var blocks=document.querySelectorAll(".dept-block");for(var i=0;i<blocks.length;i++){blocks[i].style.display=(d==="all"||blocks[i].getAttribute("data-dept")===d)?"":"none"}var cards=document.querySelectorAll("[data-wk]");for(var i=0;i<cards.length;i++){var children=cards[i].querySelectorAll(".dept-block");var anyVisible=false;for(var j=0;j<children.length;j++){if(children[j].style.display!=="none"){anyVisible=true;break}}cards[i].style.display=anyVisible?"":"none"}return}if(e.target.closest("#btnExpand")){allExpanded=!allExpanded;var cards=document.querySelectorAll("[data-wk]");for(var i=0;i<cards.length;i++){if(allExpanded)cards[i].classList.add("open");else cards[i].classList.remove("open")}var btn=document.getElementById("btnExpand");btn.innerHTML=allExpanded?'<span style="font-size:.9rem">&#9866;</span>收合':'<span style="font-size:.9rem">&#9776;</span>展開';return}if(e.target.closest("#btnPrint")){window.print();return}if(e.target.closest("#hamburger")){document.getElementById("sidebar").classList.toggle("open");document.getElementById("overlay").classList.toggle("open");return}if(e.target.id==="overlay"){document.getElementById("sidebar").classList.remove("open");document.getElementById("overlay").classList.remove("open");return}var navLink=e.target.closest("[data-navlink]");if(navLink&&window.innerWidth<=768){document.getElementById("sidebar").classList.remove("open");document.getElementById("overlay").classList.remove("open")}},false);
 document.addEventListener("input",function(e){if(e.target.id!=="search")return;var q=e.target.value.trim().toLowerCase();var cards=document.querySelectorAll("[data-wk]");for(var i=0;i<cards.length;i++){var card=cards[i];if(!q){card.style.display="";card.classList.remove("open");if(activeDept!=="all"){var blocks=card.querySelectorAll(".dept-block");for(var j=0;j<blocks.length;j++){blocks[j].style.display=(blocks[j].getAttribute("data-dept")===activeDept)?"":"none"}var anyVis=false;for(var j=0;j<blocks.length;j++){if(blocks[j].style.display!=="none"){anyVis=true;break}}card.style.display=anyVis?"":"none"}var marks=card.querySelectorAll("mark");for(var j=0;j<marks.length;j++){var p=marks[j].parentNode;p.replaceChild(document.createTextNode(marks[j].textContent),marks[j]);p.normalize()}continue}var text=card.textContent.toLowerCase();if(text.indexOf(q)!==-1){card.style.display="";card.classList.add("open");var blocks=card.querySelectorAll(".dept-block");for(var j=0;j<blocks.length;j++)blocks[j].style.display="";var evts=card.querySelectorAll(".evt-text");for(var j=0;j<evts.length;j++){var orig=evts[j].textContent;if(orig.toLowerCase().indexOf(q)!==-1){var escaped=q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");var regex=new RegExp("("+escaped+")","gi");evts[j].innerHTML=orig.replace(regex,"<mark>$1</mark>")}else{evts[j].innerHTML=orig}}}else{card.style.display="none"}}},false);
+// Parse date ranges from week dates strings
+function parseDateRange(dateStr) {
+  var matches = dateStr.match(/(\d{1,2})\/(\d{1,2})/g);
+  if (!matches || matches.length === 0) return null;
+  var first = matches[0].split('/');
+  var last = matches[matches.length > 1 ? matches.length - 1 : 0].split('/');
+  var year = parseInt(first[0]) >= 7 ? 2025 : 2026;
+  var yearEnd = parseInt(last[0]) >= 7 ? 2025 : 2026;
+  return {
+    start: new Date(year, parseInt(first[0]) - 1, parseInt(first[1])),
+    end: new Date(yearEnd, parseInt(last[0]) - 1, parseInt(last[1]), 23, 59, 59)
+  };
+}
+
+// Find current week index
+function findCurrentWeek() {
+  var now = new Date();
+  var idx = 0;
+  for (var g = 0; g < DATA.length; g++) {
+    for (var w = 0; w < DATA[g].weeks.length; w++) {
+      var range = parseDateRange(DATA[g].weeks[w].dates);
+      if (range && now >= range.start && now <= range.end) return { monthIdx: g, weekIdx: w, globalIdx: idx };
+      idx++;
+    }
+  }
+  return null;
+}
+
+// Highlight exam/deadline keywords in event text
+function highlightEvent(text) {
+  var examKeywords = ['段考', '模考', '聯考', '會考', '測驗', '分科測驗', 'SAT', 'AP 考', 'TOEFL', '檢定'];
+  var deadlineKeywords = ['截止', '報名', '繳交', '公告', '放榜'];
+  var isExam = examKeywords.some(function(k) { return text.indexOf(k) !== -1; });
+  var isDeadline = !isExam && deadlineKeywords.some(function(k) { return text.indexOf(k) !== -1; });
+  if (isExam) return '<span class="evt-icon">&#128221;</span>' + text;
+  if (isDeadline) return '<span class="evt-icon">&#128204;</span>' + text;
+  return text;
+}
+
+// Render upcoming events in sidebar
+function renderUpcoming() {
+  var now = new Date();
+  var upcoming = [];
+  DATA.forEach(function(g) {
+    g.weeks.forEach(function(w) {
+      var range = parseDateRange(w.dates);
+      if (!range || range.end < now) return;
+      w.items.forEach(function(item) {
+        item.evts.forEach(function(evt) {
+          var dateMatch = evt.match(/^(\d{1,2})\/(\d{1,2})/);
+          var evtDate = range.start;
+          if (dateMatch) {
+            var m = parseInt(dateMatch[1]) - 1;
+            var d = parseInt(dateMatch[2]);
+            var y = m >= 6 ? 2025 : 2026;
+            evtDate = new Date(y, m, d);
+          }
+          if (evtDate >= now) upcoming.push({ date: evtDate, text: evt, dept: item.d, dateStr: w.dates });
+        });
+      });
+    });
+  });
+  upcoming.sort(function(a, b) { return a.date - b.date; });
+  upcoming = upcoming.slice(0, 5);
+  if (upcoming.length === 0) return;
+  var html = '<div class="upcoming-title">&#128293; 即將到來</div>';
+  upcoming.forEach(function(u) {
+    var ds = (u.date.getMonth() + 1) + '/' + u.date.getDate();
+    html += '<div class="upcoming-item"><span class="upcoming-date">' + ds + '</span><span class="upcoming-text">' + u.text + '</span></div>';
+  });
+  document.getElementById('upcomingSection').innerHTML = html;
+}
+
+// Highlight current week and auto-scroll
+function highlightCurrentWeek() {
+  var current = findCurrentWeek();
+  if (!current) return;
+  var allWeeks = document.querySelectorAll('[data-wk]');
+  if (allWeeks[current.globalIdx]) {
+    allWeeks[current.globalIdx].classList.add('current-week', 'open');
+    setTimeout(function() {
+      allWeeks[current.globalIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+  }
+  // Highlight active month in sidebar
+  var navLinks = document.querySelectorAll('[data-navlink]');
+  if (navLinks[current.monthIdx]) navLinks[current.monthIdx].classList.add('active');
+}
+
+// Apply exam/deadline highlighting to rendered events
+function applyEventHighlights() {
+  var rows = document.querySelectorAll('.evt-row');
+  var examKeywords = ['段考', '模考', '聯考', '會考', '測驗', '分科測驗', 'SAT', 'AP 考', 'TOEFL', '檢定'];
+  var deadlineKeywords = ['截止', '報名'];
+  rows.forEach(function(row) {
+    var textEl = row.querySelector('.evt-text');
+    if (!textEl) return;
+    var text = textEl.textContent;
+    var isExam = examKeywords.some(function(k) { return text.indexOf(k) !== -1; });
+    var isDeadline = !isExam && deadlineKeywords.some(function(k) { return text.indexOf(k) !== -1; });
+    if (isExam) { row.classList.add('evt-exam', 'evt-highlight'); textEl.innerHTML = '&#128221; ' + text; }
+    else if (isDeadline) { row.classList.add('evt-deadline', 'evt-highlight'); textEl.innerHTML = '&#128204; ' + text; }
+  });
+}
+
+// Grade filter logic
+var activeGrades = new Set(["all"]);
+var GRADE_KEYWORDS = {
+  "七": ["國七","七年","七忠","七孝","七仁","七愛","七信","七義","七和","七平","七智","七勇","七禮","七德","七誠"],
+  "八": ["國八","八年","八忠","八孝","八仁","八愛","八信","八義","八和","八平","八智","八勇","八禮","八德","八誠","HPV"],
+  "九": ["國九","九年","九直","九德","會考","免試入學","就學區","准考證","教育會考","志願選填"],
+  "高一": ["高一","高國一"],
+  "高二": ["高二","國際教育旅行"],
+  "高三": ["高三","繁星","分科測驗","分科模","大學申請","學測","甄選","備審","統一分發","分發入學","學習歷程","指定項目","AP考","SAT考","模考"]
+};
+
+function eventMatchesGrade(text, grade) {
+  var keywords = GRADE_KEYWORDS[grade] || [];
+  for (var i = 0; i < keywords.length; i++) {
+    if (text.indexOf(keywords[i]) !== -1) return true;
+  }
+  return false;
+}
+
+function isGeneralEvent(text) {
+  var generalKeywords = ["全校","開學","段考考程","週考","夜間課程","友善校園","交通安全","環境教育","健康促進","醫療志工","飲水","學校日","社團","校慶","畢業典禮","園遊會","端午","除夕","春節","放假","清明","勞動節","輔導志工"];
+  for (var i = 0; i < generalKeywords.length; i++) {
+    if (text.indexOf(generalKeywords[i]) !== -1) return true;
+  }
+  return false;
+}
+
+function applyGradeFilter() {
+  var rows = document.querySelectorAll('.evt-row');
+  var showAll = activeGrades.has("all");
+  rows.forEach(function(row) {
+    var textEl = row.querySelector('.evt-text');
+    if (!textEl) return;
+    var text = textEl.textContent;
+    if (showAll) {
+      row.classList.remove('grade-hidden','grade-dimmed');
+      return;
+    }
+    var matched = false;
+    activeGrades.forEach(function(g) {
+      if (eventMatchesGrade(text, g)) matched = true;
+    });
+    var general = isGeneralEvent(text);
+    if (matched) {
+      row.classList.remove('grade-hidden','grade-dimmed');
+    } else if (general) {
+      row.classList.remove('grade-hidden');
+      row.classList.add('grade-dimmed');
+    } else {
+      row.classList.add('grade-hidden');
+      row.classList.remove('grade-dimmed');
+    }
+  });
+  // Hide empty dept blocks and week cards
+  document.querySelectorAll('.dept-block').forEach(function(block) {
+    var visible = block.querySelectorAll('.evt-row:not(.grade-hidden)');
+    block.style.display = visible.length > 0 ? '' : 'none';
+  });
+  document.querySelectorAll('[data-wk]').forEach(function(card) {
+    var visibleBlocks = card.querySelectorAll('.dept-block[style=""], .dept-block:not([style])');
+    var anyVisible = false;
+    card.querySelectorAll('.dept-block').forEach(function(b) { if (b.style.display !== 'none') anyVisible = true; });
+    card.style.display = anyVisible ? '' : 'none';
+  });
+}
+
+function syncGradeUI() {
+  // Sync both sidebar grade-btn and topbar grade-chip
+  document.querySelectorAll('.grade-btn, .grade-chip').forEach(function(b) {
+    var g = b.getAttribute('data-grade');
+    if (activeGrades.has(g) || (g === 'all' && activeGrades.has('all'))) {
+      b.classList.add('active');
+    } else {
+      b.classList.remove('active');
+    }
+  });
+}
+
+function handleGradeClick(grade) {
+  if (grade === 'all') {
+    activeGrades.clear();
+    activeGrades.add('all');
+  } else {
+    activeGrades.delete('all');
+    if (activeGrades.has(grade)) {
+      activeGrades.delete(grade);
+      if (activeGrades.size === 0) activeGrades.add('all');
+    } else {
+      activeGrades.add(grade);
+    }
+  }
+  syncGradeUI();
+  applyGradeFilter();
+}
+
+document.addEventListener("click", function(e) {
+  var gradeEl = e.target.closest('.grade-btn') || e.target.closest('.grade-chip');
+  if (!gradeEl) return;
+  handleGradeClick(gradeEl.getAttribute('data-grade'));
+});
+
 renderStats();renderMonthNav();renderContent();
-var firstWeek=document.querySelector("[data-wk]");if(firstWeek)firstWeek.classList.add("open");
+renderUpcoming();applyEventHighlights();highlightCurrentWeek();
 </script>
 </body>
 </html>
